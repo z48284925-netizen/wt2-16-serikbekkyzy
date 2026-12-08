@@ -1,0 +1,111 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+  background: #f7f7fb;
+  color: #1e1e2a;
+  min-width: 360px;
+}
+
+header, main, footer {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #e2e2ee;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 16px;
+  border: 1px solid #c7c7d8;
+  border-radius: 8px;
+}
+
+button {
+  background: #2b4c7e;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:hover {
+  background: #203960;
+}
+
+.error-box {
+  background: #fff0f0;
+  border: 1px solid #e07a7a;
+  color: #8f1d1d;
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.badge-slow {
+  background: #e6f4ea;
+  color: #137333;
+  border: 1px solid #137333;
+}
+
+.badge-moderate {
+  background: #fef7e0;
+  color: #9a6700;
+  border: 1px solid #9a6700;
+}
+
+.badge-fast {
+  background: #fce8e6;
+  color: #c5221f;
+  border: 1px solid #c5221f;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+footer {
+  font-size: 14px;
+  color: #555568;
+  border-top: 1px solid #e2e2ee;
+  margin-top: 24px;
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Variant 16 — Tempo & Delay Calculator</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Tempo &amp; Delay Calculator (Variant 16)</h1>
+    <nav>
+      <a href="/">Calculator</a>
+      <a href="/about">About</a>
+      <a href="/api/history">History JSON</a>
+      <a href="/api/history.csv">History CSV</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Calculate Tempo &amp; Delay Times</h2>
+      <form action="/calculate" method="POST">
+        <div class="field">
+          <label for="bpm">BPM (40–240)</label>
+          <input id="bpm" name="bpm" type="number" min="40" max="240" step="1" required />
+        </div>
+
+        <div class="field">
+          <label for="timeSignature">Time Signature</label>
+          <select id="timeSignature" name="timeSignature" required>
+            <option value="4/4" selected>4/4</option>
+            <option value="3/4">3/4</option>
+            <option value="6/8">6/8</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="bars">Bars (1–128)</label>
+          <input id="bars" name="bars" type="number" min="1" max="128" step="1" required />
+        </div>
+
+        <button type="submit">Calculate</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Серикбеккызы Жибек · ID: 251056 · Variant 16 (Music Library and Playlists)</p>
+  </footer>
+</body>
+</html>
