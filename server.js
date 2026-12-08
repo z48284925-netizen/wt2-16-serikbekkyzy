@@ -5,6 +5,7 @@ import { calculateTempoAndDelay } from './lib/calculator.js';
 import { validateInput } from './lib/validate.js';
 import {
   getHistory,
+  initializeHistory,
   appendHistory,
   clearHistory,
   CorruptedHistoryError
@@ -17,7 +18,7 @@ import {
   PayloadTooLargeError
 } from './lib/http-utils.js';
 
-const PORT = Number(process.env.PORT) || 3000;
+const PORT = Number(process.env.PORT ?? 3000);
 const PUBLIC_DIR = path.resolve('public');
 const AUTHOR_NAME = 'Серикбеккызы Жибек';
 const STUDENT_ID = '251056';
@@ -74,22 +75,27 @@ function renderFormPage({ values = { bpm: '', timeSignature: '4/4', bars: '' }, 
         </div>`
       : '';
 
-  const sig = values.timeSignature || '4/4';
+  const sig = values.timeSignature ?? '4/4';
+  const knownSignature = ['4/4', '3/4', '6/8'].includes(sig);
+  const invalidSignature = knownSignature ? '' : `<option value="${escapeHtml(sig)}" selected disabled>${escapeHtml(sig || 'Select a time signature')}</option>`;
+  const invalidValues = Object.entries(errors).map(([field]) => `<li>${escapeHtml(field)}: ${escapeHtml(values[field] ?? '')}</li>`).join('');
 
   return renderLayout(
     'Tempo & Delay Calculator (Variant 16)',
     `<section class="card">
       <h2>Calculate Tempo &amp; Delay Times</h2>
       ${errorsHtml}
+      ${invalidValues ? `<p>Submitted values for invalid fields:</p><ul class="submitted-values">${invalidValues}</ul>` : ''}
       <form action="/calculate" method="POST">
         <div class="field">
           <label for="bpm">BPM (40–240)</label>
-          <input id="bpm" name="bpm" type="number" min="40" max="240" step="1" value="${escapeHtml(values.bpm ?? '')}" required />
+          <input id="bpm" name="bpm" type="number" min="40" max="240" step="any" value="${escapeHtml(values.bpm ?? '')}" required />
         </div>
 
         <div class="field">
           <label for="timeSignature">Time Signature</label>
           <select id="timeSignature" name="timeSignature" required>
+            ${invalidSignature}
             <option value="4/4" ${sig === '4/4' ? 'selected' : ''}>4/4</option>
             <option value="3/4" ${sig === '3/4' ? 'selected' : ''}>3/4</option>
             <option value="6/8" ${sig === '6/8' ? 'selected' : ''}>6/8</option>
@@ -138,9 +144,10 @@ function renderResultPage({ input, result, recentHistory }) {
       </ul>
       <div class="actions">
         <a href="/">Calculate again</a>
+        <a href="#recent-history">Last 10 calculations</a>
       </div>
     </section>
-    <section class="card">
+    <section class="card" id="recent-history">
       <h3>Last 10 Calculations</h3>
       ${recentHtml}
     </section>`
@@ -149,7 +156,7 @@ function renderResultPage({ input, result, recentHistory }) {
 
 function csvEscape(val) {
   const str = String(val ?? '');
-  if (str.includes('"') || str.includes(',') || str.includes('\n')) {
+  if (str.includes('"') || str.includes(',') || str.includes('\n') || str.includes('\r')) {
     return `"${str.replaceAll('"', '""')}"`;
   }
   return str;
@@ -253,7 +260,7 @@ const routes = new Map([
   [
     'GET /api/history.csv',
     async (_req, res) => {
-      const items = await getHistory(100);
+      const items = await getHistory(Infinity);
       const header = [
         'id',
         'createdAt',
@@ -407,7 +414,7 @@ const server = http.createServer(async (req, res) => {
   } catch (err) {
     if (err instanceof PayloadTooLargeError || err.statusCode === 413) {
       if (pathname.startsWith('/api/')) {
-        sendJson(res, 413, { error: 'PayloadTooLarge', message: 'Body exceeds 10 KB' });
+        sendJson(res, 413, { error: 'PayloadTooLarge', message: 'Body exceeds 10 KB' }, { Connection: 'close' });
       } else {
         sendHtml(
           res,
@@ -415,7 +422,8 @@ const server = http.createServer(async (req, res) => {
           renderLayout(
             '413 Payload Too Large',
             '<section class="card"><h2>413 Payload Too Large</h2><p>Request body exceeds 10 KB.</p></section>'
-          )
+          ),
+          { Connection: 'close' }
         );
       }
       return;
@@ -442,6 +450,7 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
+await initializeHistory();
 server.listen(PORT, () => {
-  console.log(`Server listening on http://localhost:${PORT}`);
+  console.log(`Server listening on http://localhost:${server.address().port}`);
 });
