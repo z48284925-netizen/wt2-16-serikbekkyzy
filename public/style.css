@@ -109,3 +109,6 @@ footer {
   border-top: 1px solid #e2e2ee;
   margin-top: 24px;
 }
+.submitted-values {
+  overflow-wrap: anywhere;
+}
