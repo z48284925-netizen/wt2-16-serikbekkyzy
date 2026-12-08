@@ -1,11 +1,15 @@
 {
-  "name": "wt2-16-serikkyzy",
+  "name": "wt2-16-serikbekkyzy",
   "version": "1.0.0",
   "type": "module",
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "seed": "node scripts/seed.js"
   },
-  "dependencies": {}
+  "dependencies": {},
+  "engines": {
+    "node": ">=24"
+  }
 }
